@@ -50,6 +50,12 @@ Old URLs (`/aboutus`, `/team`, `/locate.html`, `/services`, `/info`) get small r
 - **Images:** real photos only, as the owner gives them, compressed (AVIF/WebP) and lazy-loaded.
 - **Budget:** the first view under about 100 KB, almost no JavaScript, Lighthouse checks on mobile, no trackers and no third-party scripts.
 
+## App behaviour (proposal, 2026-12-23: owner says "site should function as an app")
+- **Now (S1): an installable PWA.** A web manifest plus a small service worker (a few KB): home-screen icon, opens full screen, works offline.
+- **Caching:** Today, notices and timings are network-first (an offline copy is shown with "last updated <time>"). Leaflets and pages are cache-first. Leaflets the patient opened stay available offline.
+- **Phone layout:** a bottom tab bar (Today, Doctors, Leaflets, Contact) in the installed app and on small screens.
+- **Later:** web push reminders (Android Chrome; iPhone only once the app is installed). A Play Store app (a wrapper around the same PWA) only if bookings or reminders need it. No separate codebase.
+
 ## Editing the content: the "settings page with admin login" (proposal)
 GitHub Pages serves static files only, so a login cannot live on the site itself. The answer is to keep all editable facts in plain data files in this repo:
 
