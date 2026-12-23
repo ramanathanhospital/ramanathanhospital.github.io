@@ -23,7 +23,7 @@ I'm redesigning a small hospital's public website and want an expert critique of
 The habit we want: patients open the site to check "is the doctor in today?"
 
 ## Hard constraints
-- A static site. Hosting is still open: GitHub Pages (free, no server to look after) or the owner's Hetzner VPS (one box for the site and the future booking relay). No database or server-side CMS, no third-party widgets, no trackers or analytics, no cookies, and never any patient data.
+- A static site. Hosting is still open: GitHub Pages (free, no server to look after) or the owner's Hetzner VPS (one box for the site and the future booking relay). No database or server-side CMS, no third-party widgets, no trackers and no cookies (only cookie-free page-view counting with no personal data), and never any patient data.
 - Fast: first view under about 100 KB in total and usable on slow 3G. Little or no client JavaScript.
 - Accessible: large base text (about 18 px), strong contrast, big tap targets, works with the system font size turned up.
 - Bilingual Tamil and English. To keep the page light, I plan to use system fonts (Android ships Noto Sans Tamil) and no web fonts.

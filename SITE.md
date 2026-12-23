@@ -48,13 +48,23 @@ Old URLs (`/aboutus`, `/team`, `/locate.html`, `/services`, `/info`) get small r
 - **Language switch:** a plain link (EN ↔ தமிழ்) to the matching page. No cookies are needed.
 - **Icons:** a few inline SVGs. No icon font and no emoji.
 - **Images:** real photos only, as the owner gives them, compressed (AVIF/WebP) and lazy-loaded.
-- **Budget:** the first view under about 100 KB, almost no JavaScript, Lighthouse checks on mobile, no trackers and no third-party scripts.
+- **Budget:** the first view under about 100 KB, almost no JavaScript, Lighthouse checks on mobile, no trackers and no third-party scripts (cookie-free counting allowed, see the decisions log).
 
 ## App behaviour (proposal, 2026-12-23: owner says "site should function as an app")
 - **Now (S1): an installable PWA.** A web manifest plus a small service worker (a few KB): home-screen icon, opens full screen, works offline.
 - **Caching:** Today, notices and timings are network-first (an offline copy is shown with "last updated <time>"). Leaflets and pages are cache-first. Leaflets the patient opened stay available offline.
 - **Phone layout:** a bottom tab bar (Today, Doctors, Leaflets, Contact) in the installed app and on small screens.
 - **Later:** web push reminders (Android Chrome; iPhone only once the app is installed). A Play Store app (a wrapper around the same PWA) only if bookings or reminders need it. No separate codebase.
+
+## SEO and local search (proposal)
+Visit counting measures; it does not rank the site. What ranks a local clinic:
+- **Google Business Profile** for each site (hospital, clinic, dental). This is what shows in "doctor near me" and on Maps. The owner claims it; the hours and phone number must match the website.
+- **The same name, address and phone everywhere** (site, Google profile, JustDial/Practo if listed).
+- **Structured data** (schema.org `MedicalClinic` / `Physician`, `openingHoursSpecification`, `geo`) on every page, generated from `content/*.yml`.
+- **Tamil and English pages** linked with `hreflang`. Tamil searches have little competition.
+- **Leaflets as HTML pages** (with the PDF attached) so "BP salt Tamil"-style searches can find them.
+- **Speed and mobile** (Core Web Vitals count towards ranking), titles and descriptions per page, `sitemap.xml`, `robots.txt`, and the custom domain `ramanathanhospital.in` when the owner chooses.
+- **Google Search Console** (free; ownership verified by a meta tag or DNS, nothing loaded in visitors' browsers) shows which searches bring people in.
 
 ## Editing the content: the "settings page with admin login" (proposal)
 GitHub Pages serves static files only, so a login cannot live on the site itself. The answer is to keep all editable facts in plain data files in this repo:
@@ -76,7 +86,7 @@ All three keep the data as plain files in this repo, so any AI agent can edit th
 - **S4:** the booking form posts to the Hetzner relay. Predator pulls the requests and the desk confirms. Needs the owner's privacy decision first.
 
 ## Decisions log
-- *(none approved yet)*
+- 2026-12-23 19:23 IST: cookie-free visit counting allowed. Owner: "yeah" (to "Allow cookie-free visit counting?"). It records page views only, never people: no cookies, no personal data. Which tool (Cloudflare Web Analytics, GoatCounter or self-hosted Umami) is still open.
 
 ## Next
 1. Owner: install the Claude GitHub app; send facts and leaflets (or enter them through the CMS once it exists); paste Gemini's critique of `docs/design-brief-for-gemini.md`.

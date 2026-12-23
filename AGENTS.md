@@ -15,7 +15,7 @@ Dr K Prakash, a doctor at the hospital. They decide; you propose.
 
 ## Hard rules
 - No patient names, phone numbers, photos or any other patient data, ever. Doctor names and photos only as the owner provides them.
-- No trackers, analytics, cookies, third-party scripts or embeds. No API keys in the repo.
+- No trackers, cookies, third-party scripts or embeds. The only analytics allowed is cookie-free page-view counting with no personal data (decided 2026-12-23, see SITE.md). No API keys in the repo.
 - Facts (doctors, timings, phone numbers) come only from `content/*.yml`, which the owner confirms or edits. Never invent them.
 - A leaflet's URL never changes once published. A revised leaflet replaces the file under the same name.
 - No filler copy, stock photos, fake testimonials or statistics, emoji icons, or generic gradient "AI" styling.
