@@ -8,6 +8,7 @@ Started 2026-12-23 18:43 IST. Proposals stay proposals until the owner (Dr K Pra
 - Live site: the 2017 Jekyll site (theme cayman) on `master`, served at https://ramanathanhospital.github.io.
 - Work branch: `claude/site-revamp`. Nothing has been built yet.
 - Push access: refused (403) on 2026-12-23. The Claude GitHub app is not installed on the `ramanathanhospital` account yet.
+- Cloudflare: the owner has an account. A Pages-scoped API token is saved in the owner's cloud environment (Claude Code on the web), injected by its network proxy, never in this repo. It was checked on 2026-12-23: active, with Pages access and no Pages project yet. The `cf` CLI needs `CLOUDFLARE_API_TOKEN=proxy-injected` set as a placeholder there. Other agents use their own Cloudflare sign-in.
 - Security: `locate.html` has a Google Maps API key in plain view. The owner should restrict or delete it in Google Cloud. The new site uses no key.
 
 ## Goal (the owner's words, 2026-12-23)
