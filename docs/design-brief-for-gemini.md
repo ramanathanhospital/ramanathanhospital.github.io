@@ -1,6 +1,6 @@
 # Design brief: Ramanathan Hospital website revamp
 
-Paste everything below the line into Gemini. Written 2026-12-23 18:43 IST.
+Paste everything below the line into Gemini. Written 2026-12-23 18:43 IST; revised 2026-12-23 (hosting, editing and maintenance added).
 
 ---
 
@@ -23,11 +23,16 @@ I'm redesigning a small hospital's public website and want an expert critique of
 The habit we want: patients open the site to check "is the doctor in today?"
 
 ## Hard constraints
-- Static site on GitHub Pages. No backend, no CMS, no third-party widgets, no trackers or analytics, no cookies, and never any patient data.
+- A static site. Hosting is still open: GitHub Pages (free, no server to look after) or the owner's Hetzner VPS (one box for the site and the future booking relay). No backend, no CMS, no third-party widgets, no trackers or analytics, no cookies, and never any patient data.
 - Fast: first view under about 100 KB in total and usable on slow 3G. Little or no client JavaScript.
 - Accessible: large base text (about 18 px), strong contrast, big tap targets, works with the system font size turned up.
 - Bilingual Tamil and English. To keep the page light, I plan to use system fonts (Android ships Noto Sans Tamil) and no web fonts.
 - Honest content only: no stock photos of smiling models, no invented testimonials or statistics, no generic "AI website" look (purple gradients, glass cards, emoji icons, filler copy).
+
+## Who edits it
+- The owner is a busy doctor, not a developer. They want a "settings page" where they sign in and change doctors, timings, phone numbers, notices and leaflets themselves.
+- The plan: all facts live in plain data files (YAML) in the git repo. The owner edits them through a git-based CMS form (Pages CMS or Sveltia CMS) with a GitHub sign-in, and the site rebuilds in about a minute.
+- Maintenance must not depend on any one AI vendor. Claude, Gemini or ChatGPT should each be able to take over from the repo alone, using an AGENTS.md rules file and a SITE.md decision log.
 
 ## Pages
 - **Home, "Today":** each site's status and hours for today, the doctors on duty, big Call and WhatsApp buttons, directions, and the current notice.
@@ -52,3 +57,5 @@ The site is a well-kept noticeboard. The first screen answers today's question i
 5. Trust signals that are real and not fluff, for a small Indian family hospital.
 6. Anything in the performance or accessibility plan you would change, especially for Tamil text rendering.
 7. Common mistakes on Indian clinic websites that we should avoid.
+8. Hosting: GitHub Pages for the static site plus a separate small relay for bookings, versus everything on one Hetzner VPS (with Cloudflare in front). Which would you choose for a small hospital with no IT staff, and why?
+9. Owner editing: is a git-based CMS the right "settings page" for a non-technical doctor? What would you change so that a stale timing or a wrong phone number is hard to publish by mistake?
