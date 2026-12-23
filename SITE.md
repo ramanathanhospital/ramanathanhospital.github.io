@@ -90,6 +90,7 @@ All three keep the data as plain files in this repo, so any AI agent can edit th
 - 2026-12-23 19:23 IST: leaflets are web pages, not PDFs. Owner: "instead of PDF, shall we serve as static pages? that way, we can keep it uptodate as well". Each leaflet is a Markdown file edited in the CMS; a print stylesheet makes the page into a handout. Existing PDFs are converted by retyping the text (Tamil OCR is unreliable), checked by the owner.
 
 ## Next
-1. Owner: install the Claude GitHub app; send facts and leaflets (or enter them through the CMS once it exists); paste Gemini's critique of `docs/design-brief-for-gemini.md`.
-2. Owner decides: the CMS option, the language default, and approval of the sections and design elements.
-3. Then: mockups (screenshots), followed by S1 in chunks.
+1. Gemini's reply is in (`docs/gemini-reply-2026-12-23.md`); my assessment is in `docs/gemini-review-2026-12-23.md`. Owner: approve or change the verdicts.
+2. Owner decides: the GitHub account (backup copy vs new main repo), the host (GitHub Pages vs Cloudflare Pages), Tamil at `/`, and Sveltia CMS.
+3. Owner: confirm the facts (doctors, qualifications, TNMC numbers, timings, phones) and review the 7 draft leaflets in `content/leaflets/` (clinical points listed in the review). Attach the BP & salt and GDM PDFs.
+4. Then: mockups (screenshots), followed by S1 in chunks.
