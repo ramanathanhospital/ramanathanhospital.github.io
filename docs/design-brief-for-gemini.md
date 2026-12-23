@@ -1,10 +1,19 @@
 # Design brief: Ramanathan Hospital website revamp
 
-Paste everything below the line into Gemini. Written 2026-12-23 18:43 IST; revised 2026-12-23 (hosting, editing and maintenance added).
+Paste everything below the first line (---) into Gemini, in the same Gemini account that made the leaflet PDFs.
+If Gemini says it can't see those earlier chats, attach the leaflet PDFs to the message as well.
+Bring back both parts of its reply: Part 1 (the critique) and Part 2 (the leaflet files).
+Final version, 2026-12-23 19:25 IST.
 
 ---
 
-I'm redesigning a small hospital's public website and want an expert critique of the direction before anything is built. Please be blunt. Tell me what is wrong, what is missing and what you would do differently, and give reasons.
+I'm redesigning a small hospital's public website, and I have two tasks for you:
+- **Part 1:** an expert critique of the design direction before anything is built. Please be blunt. Tell me what is wrong, what is missing and what you would do differently, and give reasons.
+- **Part 2:** convert the patient leaflets you made for us earlier (as PDFs) into web-page source files.
+
+Another AI agent will build the site from your answer, so be concrete.
+
+# Part 1: Design critique
 
 ## The hospital
 - Dr. Ramanathan Hospital, Thanjavur, Tamil Nadu, India. A family-run private hospital founded in 1951 by Dr. N. Ramanathan. Today it is mainly an outpatient practice (family medicine, a diabetes and thyroid centre, infectious diseases, a dental clinic), with a lab and a pharmacy.
@@ -60,3 +69,40 @@ The site is a well-kept noticeboard. The first screen answers today's question i
 8. Hosting: GitHub Pages for the static site plus a separate small relay for bookings, versus everything on one Hetzner VPS (with Cloudflare in front). Which would you choose for a small hospital with no IT staff, and why?
 9. Owner editing: is a git-based CMS the right "settings page" for a non-technical doctor? What would you change so that a stale timing or a wrong phone number is hard to publish by mistake?
 10. App: we plan for the site to behave like an app from day one, as an installable PWA (home-screen icon, timings and saved leaflets work offline, "Today" always fetched fresh when online). A Play Store app would come only if push reminders or bookings need it. Is a PWA right for this audience? How would you prompt older users to install it without nagging them, and how do we stop an offline copy from showing wrong timings?
+
+Answer each of the 10 questions under its number. Then give your own top 5 recommendations in order of importance.
+
+# Part 2: The patient leaflets
+
+You made a set of patient education leaflets for this hospital as PDFs: mostly Tamil, the first on blood pressure and salt. We are turning them into web pages so they can be kept current. Each leaflet becomes one Markdown file in the site's repository.
+
+**Where the text comes from:**
+1. If you can see the earlier conversations in which you made these leaflets, use the original text from them, and tell me which conversations you used.
+2. Otherwise, use the PDFs attached to this message.
+3. If neither is available, say so plainly, and don't write any leaflet from memory or invent one.
+
+**For each leaflet, output one fenced code block in exactly this format:**
+
+````
+---
+slug: bp-salt              # short English, lowercase, hyphens; becomes the URL /leaflets/bp-salt/ and must never change
+lang: ta                   # language of the body: ta or en
+title_ta: "..."            # Tamil title
+title_en: "..."            # English title
+topic: "Blood pressure"    # topic group, in English
+summary_ta: "..."          # one sentence, for link previews and search
+reviewed_by: ""            # leave empty: the doctor fills this in
+reviewed_on: ""            # leave empty
+source: "PDF: <file name> | chat: <date or title>"
+---
+
+(The body in Markdown: ## headings, short paragraphs, bullet lists, **bold** for the key actions. No HTML, no images, no emoji.
+Where the PDF had a picture or a table that matters, write [IMAGE: what it shows] or rebuild the table in Markdown.)
+````
+
+**Rules:**
+- Keep the medical content exactly as in the original. Fix only spelling and formatting.
+- If you think something is medically outdated, unclear or risky, don't change it. List it under "For the doctor to check" after the code block.
+- Plain, everyday Tamil at a level an older patient can read. Short sentences.
+- No patient names or details of any kind.
+- After the last leaflet, give a table with each slug, its English title, its source, and anything you couldn't read.
