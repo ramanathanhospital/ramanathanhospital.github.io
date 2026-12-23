@@ -17,7 +17,7 @@ I'm redesigning a small hospital's public website and want an expert critique of
 
 ## Goals
 1. Replace a 2017 Jekyll site (out-of-date timings, "under construction" pages) with something trustworthy and current.
-2. Patient leaflets (PDFs, mostly Tamil, e.g. "BP and salt") at permanent URLs, listed by topic. The clinic's records app sends these links over WhatsApp, so every leaflet sent brings a patient to the site.
+2. Patient leaflets (mostly Tamil, e.g. "BP and salt") as web pages at permanent URLs, listed by topic. They are web pages rather than PDFs, so they can be kept up to date, searched and read on a phone, and they print as handouts. The clinic's records app sends these links over WhatsApp, so every leaflet sent brings a patient to the site.
 3. Later: a live "today" notice (doctor away, closures, this week's timings) pushed from the clinic as a small public JSON file.
 4. Later still: booking *requests* that the front desk confirms.
 The habit we want: patients open the site to check "is the doctor in today?"
@@ -38,7 +38,7 @@ The habit we want: patients open the site to check "is the doctor in today?"
 - **Home, "Today":** each site's status and hours for today, the doctors on duty, big Call and WhatsApp buttons, directions, and the current notice.
 - **Doctors:** one entry per doctor with qualifications, specialty and the weekly timetable at each site.
 - **Timings:** a full week grid by site and doctor. On a phone it collapses to one day at a time.
-- **Leaflets:** a topic list, each leaflet with a title in Tamil and English, its size and a download button. Every leaflet page also shows the timings strip.
+- **Leaflets:** a topic list; each leaflet is its own page with large text, a "reviewed by, date" line, and Share on WhatsApp and Print buttons. Every leaflet page also shows the timings strip.
 - **About:** the 1951 history, the founder and the "Visranthi" building (meaning "a peaceful abode").
 - **Contact and directions:** both sites, with a plain map link (no embedded map).
 
@@ -53,7 +53,7 @@ The site is a well-kept noticeboard. The first screen answers today's question i
 1. Is A right for this audience, or would you blend in B or C? Which parts?
 2. Language: open in Tamil by default, English by default, or ask on the first visit? One page carrying both languages, or separate /ta/ and /en/ pages? How should the toggle work and be remembered without cookies or JavaScript?
 3. The "Today" screen: what goes above the fold on a 360 × 640 phone, and how should we show "the doctor is away" so that patients trust it and a stale notice does no harm?
-4. Leaflet page UX for older users opening a PDF from WhatsApp: should there be an HTML summary as well as the PDF?
+4. Leaflet page UX for older users opening the link from WhatsApp: layout, reading level, illustrations, and how the print version should look as a clinic handout.
 5. Trust signals that are real and not fluff, for a small Indian family hospital.
 6. Anything in the performance or accessibility plan you would change, especially for Tamil text rendering.
 7. Common mistakes on Indian clinic websites that we should avoid.

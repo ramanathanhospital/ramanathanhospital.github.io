@@ -18,7 +18,7 @@ Started 2026-12-23 18:43 IST. Proposals stay proposals until the owner (Dr K Pra
 
 ## Phases
 - **S1:** the new site. Static, mobile first, Tamil and English.
-- **S2:** leaflets at permanent links. A URL never changes once it has been sent.
+- **S2:** leaflets as web pages at permanent links (`/leaflets/<topic>/`). A URL never changes once it has been sent.
 - **S3:** live notices pushed from Avantage as a public JSON file with no patient names.
 - **S4:** booking requests through the Hetzner relay, confirmed by the front desk.
 
@@ -28,7 +28,7 @@ Started 2026-12-23 18:43 IST. Proposals stay proposals until the owner (Dr K Pra
 | Today (home) | `/` and `/ta/` | Is each site open now? Which doctors are in today? The current notice, Call / WhatsApp buttons and directions. |
 | Doctors | `/doctors/` | Who the doctors are, their qualifications and specialty, and each doctor's weekly timetable at each site. |
 | Timings | `/timings/` | The full week by site and doctor. On a phone, one day at a time. |
-| Leaflets | `/leaflets/` and `/leaflets/<topic>/` | Patient leaflets by topic, each with a short HTML summary and the PDF to download. Timings strip shown. |
+| Leaflets | `/leaflets/` and `/leaflets/<topic>/` | Patient leaflets by topic. Each leaflet is a full web page (Tamil and English) that prints cleanly as a handout. Timings strip shown. |
 | Services | `/services/` | Family medicine, diabetes & thyroid, infectious diseases, dental, lab, pharmacy. Short and factual. |
 | About | `/about/` | The history since 1951, Dr N. Ramanathan, "Visranthi", the family approach. |
 | Contact & directions | `/contact/` | Both sites, a map link (no embed, no key), the landline, WhatsApp and email. |
@@ -44,7 +44,7 @@ Old URLs (`/aboutus`, `/team`, `/locate.html`, `/services`, `/info`) get small r
 - **Status chip:** "Open now / Closes 1:30 PM / Closed today". Every notice shows its date, and a notice past its end date hides itself.
 - **Doctor timetable:** printed-style rows of day, time and site, not profile cards.
 - **Action bar:** Call, WhatsApp and Directions, fixed at the bottom of the screen on a phone. Tap targets at least 48 px.
-- **Leaflet card:** the title in Tamil and English, the topic, the file size, the date revised and a Download button.
+- **Leaflet page:** large readable text, simple illustrations, a "Reviewed by Dr …, <date>" line, Share on WhatsApp and Print buttons. A print stylesheet turns it into an A4/A5 handout.
 - **Language switch:** a plain link (EN ↔ தமிழ்) to the matching page. No cookies are needed.
 - **Icons:** a few inline SVGs. No icon font and no emoji.
 - **Images:** real photos only, as the owner gives them, compressed (AVIF/WebP) and lazy-loaded.
@@ -62,7 +62,7 @@ Visit counting measures; it does not rank the site. What ranks a local clinic:
 - **The same name, address and phone everywhere** (site, Google profile, JustDial/Practo if listed).
 - **Structured data** (schema.org `MedicalClinic` / `Physician`, `openingHoursSpecification`, `geo`) on every page, generated from `content/*.yml`.
 - **Tamil and English pages** linked with `hreflang`. Tamil searches have little competition.
-- **Leaflets as HTML pages** (with the PDF attached) so "BP salt Tamil"-style searches can find them.
+- **Leaflets as web pages** so "BP salt Tamil"-style searches can find them.
 - **Speed and mobile** (Core Web Vitals count towards ranking), titles and descriptions per page, `sitemap.xml`, `robots.txt`, and the custom domain `ramanathanhospital.in` when the owner chooses.
 - **Google Search Console** (free; ownership verified by a meta tag or DNS, nothing loaded in visitors' browsers) shows which searches bring people in.
 
@@ -70,7 +70,7 @@ Visit counting measures; it does not rank the site. What ranks a local clinic:
 GitHub Pages serves static files only, so a login cannot live on the site itself. The answer is to keep all editable facts in plain data files in this repo:
 
     content/doctors.yml   content/sites.yml   content/timings.yml
-    content/notices.yml   content/leaflets.yml + leaflets/*.pdf   content/contact.yml
+    content/notices.yml   content/leaflets/<topic>.md (one per leaflet)   content/contact.yml
 
 These are edited through a git-based CMS: a form screen where the owner signs in with GitHub. Saving commits the file, and the site rebuilds in about a minute.
 - **Option A (recommended to start): Pages CMS.** Open source, hosted, no server to run. One config file (`.pages.yml`) defines the forms. Sign-in is with GitHub, so only accounts with write access to this repo can edit.
@@ -87,6 +87,7 @@ All three keep the data as plain files in this repo, so any AI agent can edit th
 
 ## Decisions log
 - 2026-12-23 19:23 IST: cookie-free visit counting allowed. Owner: "yeah" (to "Allow cookie-free visit counting?"). It records page views only, never people: no cookies, no personal data. Which tool (Cloudflare Web Analytics, GoatCounter or self-hosted Umami) is still open.
+- 2026-12-23 19:23 IST: leaflets are web pages, not PDFs. Owner: "instead of PDF, shall we serve as static pages? that way, we can keep it uptodate as well". Each leaflet is a Markdown file edited in the CMS; a print stylesheet makes the page into a handout. Existing PDFs are converted by retyping the text (Tamil OCR is unreliable), checked by the owner.
 
 ## Next
 1. Owner: install the Claude GitHub app; send facts and leaflets (or enter them through the CMS once it exists); paste Gemini's critique of `docs/design-brief-for-gemini.md`.
